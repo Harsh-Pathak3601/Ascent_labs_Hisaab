@@ -12,9 +12,11 @@ import type {
 } from '../types';
 import { getInitials } from '../utils/format';
 
+const envApiUrl = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_URL;
+const isProd = (import.meta as unknown as { env?: { PROD?: boolean } }).env?.PROD;
+
 export const API_BASE_URL =
-  (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_URL ||
-  'http://localhost:5000';
+  envApiUrl || (isProd && typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000');
 
 const TOKEN_KEY = 'hisaab_jwt_token';
 

@@ -1,3 +1,6 @@
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -16,11 +19,15 @@ import analyticsRoutes from './routes/analyticsRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import uploadRoutes from './routes/uploadRoutes.js';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const CLIENT_DIST_DIR = path.resolve(__dirname, '../../client/dist');
+
 export function createApp() {
   const app = express();
 
   app.use(
     helmet({
+      contentSecurityPolicy: false,
       crossOriginResourcePolicy: { policy: 'cross-origin' },
     })
   );
@@ -50,6 +57,18 @@ export function createApp() {
   app.use('/api/analytics', analyticsRoutes);
   app.use('/api/notifications', notificationRoutes);
   app.use('/api/uploads', uploadRoutes);
+
+  // Serve built React frontend when deployed as a unified service (e.g. Render)
+  const indexHtml = path.join(CLIENT_DIST_DIR, 'index.html');
+  if (fs.existsSync(indexHtml)) {
+    app.use(express.static(CLIENT_DIST_DIR));
+    app.get('*', (req, res, next) => {
+      if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+        return next();
+      }
+      res.sendFile(indexHtml);
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);
