@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F4EEE5;
+  --color-champagne: #E6D5BE;
+  --color-espresso: #352A28;
+  --color-burgundy: #702C43;
+  --color-rose: #C58F91;
+  --color-clay: #B8755A;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-ivory: #F4EEE5;
+    --bg-champagne: #E6D5BE;
+    --text-espresso: #352A28;
+    --accent-burgundy: #702C43;
+    --accent-rose: #C58F91;
+    --accent-clay: #B8755A;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F4EEE5;
+    color: #352A28;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F4EEE5;
+    color: #352A28;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ledger {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial hairline borders */
+.border-hairline {
+  border: 1px solid rgba(53, 42, 40, 0.14);
+}
+
+.border-hairline-strong {
+  border: 1px solid rgba(53, 42, 40, 0.28);
+}
+
+/* Receipt jagged bottom edge */
+.receipt-edge {
+  background-image: radial-gradient(circle at 8px 0, #F4EEE5 6px, transparent 6.5px);
+  background-size: 16px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Subtle editorial shadow */
+.shadow-editorial {
+  box-shadow: 0 12px 32px -12px rgba(53, 42, 40, 0.12), 0 2px 6px -1px rgba(53, 42, 40, 0.05);
+}
+
+.shadow-editorial-sm {
+  box-shadow: 0 4px 14px -4px rgba(53, 42, 40, 0.08);
+}
+
+/* Custom scrollbar in warm editorial tones */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F4EEE5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(53, 42, 40, 0.22);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 44, 67, 0.5);
+}
