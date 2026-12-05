@@ -2,14 +2,14 @@
   "name": "hisaab-splitwise",
   "version": "1.0.0",
   "private": true,
-  "description": "HISAAB — Social Editorial x Digital Ledger (Full-stack workspace)",
+  "description": "Hisaab — Shared Squad Expense & Settlement Platform",
   "scripts": {
     "dev": "concurrently -n \"API,WEB\" -c \"magenta,yellow\" \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
-    "start": "concurrently -n \"API,WEB\" -c \"magenta,yellow\" \"npm --prefix server start\" \"npm --prefix client run preview\"",
-    "build": "npm --prefix client run build",
+    "build": "npm --prefix server install && npm --prefix client install && npm --prefix client run build",
+    "start": "npm --prefix server start",
     "test": "npm --prefix server test && npm --prefix client test"
   },
   "devDependencies": {
-    "concurrently": "^9.2.5"
+    "concurrently": "^9.1.2"
   }
 }
