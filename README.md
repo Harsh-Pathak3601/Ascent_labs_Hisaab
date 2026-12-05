@@ -1,8 +1,8 @@
-# Hisaab — Social Editorial × Digital Ledger
+# Hisaab — Shared Squad Expense & Settlement Platform
 
 > **Good Times Are Better When Money Is Sorted.**
 
-**Hisaab** is a full-stack, squad-based shared expense, debt simplification, and settlement platform. Designed with a warm **Social Editorial × Digital Ledger** aesthetic, it replaces messy spreadsheets and awkward payment reminders with a calm, collaborative space for trips, roommates, and supper clubs.
+**Hisaab** is a full-stack, squad-based shared expense, debt simplification, and settlement platform built to replace messy spreadsheets and awkward payment reminders with a clean, collaborative space for trips, roommates, and group dinners.
 
 ---
 
@@ -16,23 +16,6 @@
 - **Spending Analytics**: MongoDB aggregation pipelines powering category breakdowns, monthly & weekly spending trends, individual member contributions, and date-range filtering (`7d`, `30d`, `90d`, `All time`, `Custom`).
 - **Receipt Attachments**: Modular receipt upload supporting JPEG, PNG, WEBP, and PDF files (up to 5 MB) with MIME/size validation.
 - **Security**: `bcrypt` password hashing, JWT + `httpOnly` cookie authentication, Zod request validation, `helmet`, `express-rate-limit`, NoSQL injection & XSS input sanitization, and strict squad membership authorization.
-
----
-
-## Visual Design System
-
-Hisaab uses a restrained, warm editorial palette without generic SaaS templates or permanent sidebars:
-
-| Token | Hex | Role |
-| :--- | :--- | :--- |
-| **Warm Ivory** | `#F4EEE5` | Primary canvas & surfaces |
-| **Champagne** | `#E6D5BE` | Secondary cards & ledger strips |
-| **Espresso Brown** | `#352A28` | Primary typography & dark surfaces |
-| **Deep Burgundy** | `#702C43` | Primary brand accent & CTAs |
-| **Dusty Rose** | `#C58F91` | Secondary accent & highlights |
-| **Muted Clay** | `#B8755A` | Outgoing balances & subtle callouts |
-
-- **Typography**: `Syne` (brand wordmark), `Cormorant Garamond` (editorial display headings), `Plus Jakarta Sans` (UI copy), and `IBM Plex Mono` (`tabular-nums` for financial figures and invite codes).
 
 ---
 
