@@ -44,8 +44,8 @@ Hisaab-Splitwise/
 │   │   ├── services/               # REST API client (api.ts) & Socket.IO client (socket.ts)
 │   │   ├── types/                  # TypeScript domain interfaces
 │   │   └── utils/                  # INR formatting, balance helpers & Vitest unit tests
-│   ├── vercel.json                 # SPA routing rewrite for Vercel
-│   └── .env.example
+│   ├── .env                        # Frontend environment variables
+│   └── vercel.json                 # SPA routing rewrite for Vercel
 ├── server/                         # Node.js + Express + MongoDB + Socket.IO backend
 │   ├── src/
 │   │   ├── config/                 # Environment & MongoDB connection
@@ -58,7 +58,7 @@ Hisaab-Splitwise/
 │   │   ├── utils/                  # ApiError, asyncHandler, integer-paise money utilities
 │   │   └── validators/             # Zod request schemas
 │   ├── tests/                      # Vitest + Supertest + MongoMemoryServer test suite
-│   └── .env.example
+│   └── .env                        # Backend environment variables
 ├── package.json                    # Root scripts using concurrently
 └── render.yaml                     # Render deployment blueprint
 ```
@@ -124,15 +124,7 @@ Greedy creditor-debtor matching in integer paise:
 - MongoDB (local instance or MongoDB Atlas URI)
 
 ### 1. Configure Environment Variables
-```bash
-# Backend
-cp server/.env.example server/.env
-# Edit server/.env with your MONGODB_URI and JWT_SECRET
-
-# Frontend
-cp client/.env.example client/.env
-# Set VITE_API_URL=http://localhost:5000
-```
+Ensure `server/.env` (with `MONGODB_URI`, `JWT_SECRET`, `CLIENT_ORIGIN`) and `client/.env` (with `VITE_API_URL=http://localhost:5000`) are configured for your environment.
 
 ### 2. Install Dependencies
 ```bash
