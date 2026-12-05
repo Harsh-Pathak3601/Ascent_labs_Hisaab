@@ -35,8 +35,6 @@ Hisaab-Splitwise/
 │   │   └── validators/             # Zod request schemas
 │   ├── tests/                      # Vitest + Supertest + MongoMemoryServer test suite
 │   └── .env.example
-├── e2e/                            # Playwright end-to-end tests
-├── playwright.config.ts
 └── render.yaml                     # Render deployment blueprint
 ```
 
@@ -159,10 +157,6 @@ This uses `concurrently` to run both the Express API (`server/`) and Vite dev se
   ```bash
   cd client
   pnpm test
-  ```
-- **End-to-End Tests** (Playwright — with client & server running locally):
-  ```bash
-  npx playwright test
   ```
 
 ---

@@ -13,8 +13,6 @@ build/
 
 # Uploads & runtime artifacts
 server/uploads/
-playwright-report/
-test-results/
 
 # Logs & OS files
 *.log
