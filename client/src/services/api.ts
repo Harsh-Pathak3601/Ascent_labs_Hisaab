@@ -14,9 +14,18 @@ import { getInitials } from '../utils/format';
 
 const envApiUrl = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_URL;
 const isProd = (import.meta as unknown as { env?: { PROD?: boolean } }).env?.PROD;
+const isLocalhostBrowser =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+const sanitizedEnvUrl =
+  envApiUrl && !isLocalhostBrowser && /localhost|127\.0\.0\.1/.test(envApiUrl)
+    ? undefined
+    : envApiUrl;
 
 export const API_BASE_URL =
-  envApiUrl || (isProd && typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000');
+  sanitizedEnvUrl ||
+  (isProd && typeof window !== 'undefined' ? window.location.origin : 'http://localhost:5000');
 
 const TOKEN_KEY = 'hisaab_jwt_token';
 
